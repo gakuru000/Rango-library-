@@ -1,0 +1,3263 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rango Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <meta name="description" content="Rango Library — community-driven knowledge hub in Rango, Bugesera. We foster literacy, education and ASRH programs for children and youth, provide free books and host community events.">
+        <meta name="keywords" content="Rango Library, library, literacy, ASRH, SRH, education, Bugesera, Rwanda, youth programs, community events">
+        <meta property="og:title" content="Rango Library" />
+        <meta property="og:description" content="Community-driven knowledge hub fostering literacy, education and SRH programs for young people in Rango, Bugesera." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://rangolibrary.org/" />
+        <meta property="og:image" content="https://rangolibrary.org/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://rangolibrary.org/" />
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Rango Library",
+            "url": "https://rangolibrary.org/",
+            "logo": "https://rangolibrary.org/logo.png",
+            "contactPoint": [{
+                "@type": "ContactPoint",
+                "telephone": "+250785383897",
+                "contactType": "customer service",
+                "areaServed": "RW"
+            }],
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Rango, Bugesera",
+                "addressRegion": "Eastern Province",
+                "addressCountry": "RW"
+            }
+        }
+        </script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --bg: #f9f9f9;
+            --surface: #ffffff;
+            --text: #222222;
+            --muted: #7f8c8d;
+            --success: #2ecc71;
+            --shadow: rgba(0,0,0,0.1);
+            --transition: 200ms;
+        }
+
+        .dark-mode {
+            --primary: #dfe6ee;
+            --secondary: #6fb3ff;
+            --accent: #ff7b72;
+            --bg: #0f1720;
+            --surface: #111518;
+            --text: #e6eef8;
+            --muted: #9aa6b2;
+            --shadow: rgba(0,0,0,0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: bold; display: flex; align-items: center; }
+        .logo i { margin-right: 10px; color: var(--accent); }
+
+        nav ul { display: flex; list-style: none; flex-wrap: wrap; margin: 0.5rem 0; }
+        nav ul li { margin: 0 1rem; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; cursor: pointer; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        .header-controls { display: flex; gap: 15px; align-items: center; }
+
+        .theme-btn {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-btn:hover { background-color: white; color: var(--primary); }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 8rem 0 7rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(44,62,80,0.95) 0%, rgba(52,73,94,0.95) 50%, rgba(231,76,60,0.1) 100%);
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 80%);
+            z-index: 1;
+        }
+
+        /* Hero slider (uses selected book cover images) */
+        .hero-slider { position: absolute; inset: 0; z-index: 0; }
+        .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 800ms ease; }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35) contrast(1.2) saturate(1.1); }
+        .hero .container { position: relative; z-index: 2; }
+        .hero-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display:flex; gap:10px; z-index:3; }
+        .hero-dot { width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,0.4); cursor:pointer; transition: all 0.3s; border: 2px solid rgba(255,255,255,0.6); }
+        .hero-dot.active { background:var(--accent); width:14px; height:14px; box-shadow: 0 0 12px var(--accent); }
+
+        .hero h1 { 
+            font-size: 4.2rem; 
+            margin-bottom: 1.5rem; 
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            font-weight: 800;
+            letter-spacing: -1px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p { 
+            font-size: 1.4rem; 
+            max-width: 700px; 
+            margin: 0 auto; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        main { 
+            padding: 4rem 0; 
+            min-height: 70vh;
+            background: linear-gradient(135deg, var(--bg) 0%, rgba(52,152,219,0.02) 50%, var(--bg) 100%);
+        }
+
+        .page { display: none; animation: fadeIn 0.6s ease-in; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--primary);
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title h2 { 
+            font-size: 2.8rem; 
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            margin: 1.5rem auto;
+            border-radius: 3px;
+            box-shadow: 0 4px 12px rgba(231,76,60,0.3);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px var(--shadow);
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border-left: 5px solid var(--accent);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(231,76,60,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card:hover { 
+            transform: translateY(-12px); 
+            box-shadow: 0 20px 40px var(--shadow);
+            border-left-color: #fff;
+        }
+
+        .card h3 { 
+            color: var(--primary); 
+            margin-bottom: 1rem; 
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .card p { 
+            line-height: 1.9; 
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .card i { 
+            font-size: 3.5rem; 
+            color: var(--accent); 
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: rgba(231,76,60,0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover i {
+            transform: scale(1.15) rotate(5deg);
+            background: rgba(231,76,60,0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, #d63c26 100%);
+            color: white;
+            padding: 0.95rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(231,76,60,0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+            transition: left 0.4s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #d63c26 0%, var(--accent) 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(231,76,60,0.5);
+        }
+
+        .btn:hover::before { left: 100%; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Books page styles */
+        .books-controls { display:flex; gap:12px; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
+        .books-controls .search { flex:1 1 320px; display:flex; gap:8px; }
+        .books-controls input.form-control { padding:0.6rem 0.8rem; }
+        .books-controls select.form-control { width:220px; }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .book-card {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 8px 25px var(--shadow);
+            display: flex;
+            gap: 14px;
+            align-items: stretch;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(231,76,60,0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 15px 40px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .book-card:hover::before { opacity: 1; }
+
+        .book-cover { 
+            width:150px; 
+            height:210px; 
+            border-radius:10px; 
+            object-fit:cover; 
+            flex-shrink:0; 
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .book-card:hover .book-cover {
+            box-shadow: 0 15px 40px rgba(231,76,60,0.3);
+            transform: translateY(-5px);
+        }
+
+        .book-meta { 
+            flex:1; 
+            display:flex; 
+            flex-direction:column; 
+            padding-left:12px;
+        }
+
+        .book-meta h4 { 
+            margin:0 0 8px 0; 
+            color:var(--primary); 
+            font-size:1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .book-meta p { 
+            margin:0; 
+            color:var(--muted); 
+            font-size:0.98rem;
+            font-weight: 500;
+        }
+
+        .book-summary { 
+            margin-top:12px; 
+            color:var(--text); 
+            line-height:1.6;
+            font-size: 0.95rem;
+        }
+
+        .book-summary.collapsed { max-height: 5.4rem; overflow: hidden; position: relative; }
+        .book-summary.expanded { max-height: none; }
+
+        .read-more {
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-weight: 700;
+            padding: 8px 0 0 0;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .read-more:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .book-badges { 
+            display:flex; 
+            gap:10px; 
+            align-items:center; 
+            margin-top:10px; 
+            flex-wrap:wrap;
+        }
+
+        .badge { 
+            background: linear-gradient(135deg, var(--accent) 0%, #d63c26 100%);
+            color: white; 
+            padding:6px 12px; 
+            border-radius:20px; 
+            font-size:0.8rem; 
+            font-weight:700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .available { 
+            background: linear-gradient(135deg, var(--success) 0%, #229954 100%);
+        }
+
+        .unavailable { 
+            background: linear-gradient(135deg, #7f8c8d 0%, #566573 100%);
+        }
+
+        /* Modal for book details */
+        .modal { 
+            position:fixed; 
+            left:0; 
+            right:0; 
+            top:0; 
+            bottom:0; 
+            background:rgba(0,0,0,0.7); 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            z-index:2000;
+            backdrop-filter: blur(3px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-card { 
+            width:90%; 
+            max-width:900px; 
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius:12px; 
+            padding:2.5rem; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: slideUp 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-inner { 
+            display:grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap:2rem;
+        }
+
+        .modal-cover { 
+            width:100%; 
+            height:380px; 
+            object-fit:cover; 
+            border-radius:10px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .modal-close { 
+            position:absolute; 
+            right:24px; 
+            top:24px; 
+            background: rgba(231,76,60,0.2);
+            border:none; 
+            color:var(--text); 
+            font-size:1.5rem; 
+            cursor:pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .gallery-item:hover { 
+            transform: scale(1.08) translateY(-8px); 
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .gallery-item img { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .gallery-item:hover img { transform: scale(1.15) rotate(2deg); }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(231,76,60,0.3) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay .caption-title { 
+            color: white; 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            text-align: center; 
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .gallery-overlay .caption-meta { 
+            color: rgba(255,255,255,0.95); 
+            font-size: 0.9rem; 
+            margin-top: 8px; 
+            text-align: center; 
+            opacity: 0.95;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group { margin-bottom: 1.8rem; }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.7rem; 
+            font-weight: 700; 
+            color: var(--primary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid rgba(52,152,219,0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            background-color: var(--surface);
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .form-control:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+            box-shadow: 0 0 15px rgba(231,76,60,0.3);
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        .form-control::placeholder {
+            color: var(--muted);
+            opacity: 0.7;
+        }
+
+        textarea.form-control { 
+            resize: vertical; 
+            min-height: 160px; 
+            font-family: inherit;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+            border: 1px solid #2ecc71;
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+
+        .service-card { 
+            text-align: center; 
+            padding: 3rem 2rem; 
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: linear-gradient(135deg, rgba(52,152,219,0.1) 0%, rgba(231,76,60,0.05) 100%);
+        }
+
+        .service-card i { 
+            font-size: 4.5rem; 
+            color: var(--accent); 
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            background: rgba(231,76,60,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .service-card:hover i {
+            transform: scale(1.2) rotateY(10deg);
+            background: rgba(231,76,60,0.2);
+        }
+
+        .service-card h4 { 
+            color: var(--primary); 
+            margin-bottom: 1rem; 
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .involvement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .involvement-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .involvement-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .involvement-card:hover::before { opacity: 1; }
+
+        .involvement-card:hover { 
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .involvement-card h3 { 
+            margin-bottom: 1rem; 
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .involvement-card p { 
+            margin-bottom: 1rem; 
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .involvement-card .btn { 
+            background-color: white; 
+            color: var(--primary);
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        .involvement-card .btn:hover { 
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(44,62,80,0.95) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--secondary), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 { 
+            margin-bottom: 1.5rem; 
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section ul { list-style: none; }
+
+        .footer-section ul li { 
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            padding-left: 8px;
+            border-left: 2px solid transparent;
+        }
+
+        .footer-section ul li:hover {
+            padding-left: 16px;
+            border-left-color: var(--accent);
+        }
+
+        .footer-section a { 
+            color: #ecf0f1; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-section a:hover { 
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(231,76,60,0.5);
+        }
+
+        .social-links { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .social-links a:hover { 
+            background: var(--accent); 
+            transform: translateY(-6px) scale(1.1);
+            border-color: var(--accent);
+            box-shadow: 0 8px 20px rgba(231,76,60,0.4);
+        }
+
+        .footer-bottom { 
+            text-align: center; 
+            padding-top: 2rem; 
+            border-top: 1px solid rgba(255,255,255,0.15);
+            color: #bdc3c7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { 
+                font-size: 2.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p { 
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+
+            .hero {
+                padding: 6rem 0 5rem;
+            }
+
+            .section-title h2 { 
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .section-title {
+                margin-bottom: 2.5rem;
+            }
+
+            nav ul li { 
+                margin: 0.4rem;
+                font-size: 0.9rem;
+            }
+
+            .books-grid { grid-template-columns: 1fr; }
+
+            .book-card { 
+                flex-direction: column; 
+                align-items: stretch;
+                padding: 12px;
+            }
+
+            .book-cover { 
+                width: 100%; 
+                height: auto; 
+                aspect-ratio: 3/4;
+                margin-bottom: 8px;
+            }
+
+            .book-meta { 
+                padding-left: 0; 
+                padding-top: 8px;
+            }
+
+            .modal-inner { 
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            .involvement-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { 
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .card i {
+                font-size: 2.5rem;
+                padding: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Sponsors strip */
+        .sponsor-strip { 
+            background: linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.03), rgba(0,0,0,0.02));
+            padding: 18px 0; 
+            border-top: 2px solid rgba(231,76,60,0.1);
+            border-bottom: 2px solid rgba(52,152,219,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .sponsor-track-wrap { overflow:hidden; position:relative; }
+
+        .sponsor-track { 
+            display:flex; 
+            gap:30px; 
+            align-items:center; 
+            white-space:nowrap; 
+            will-change:transform; 
+            animation: scroll-left 25s linear infinite;
+        }
+
+        .sponsor-item { 
+            display:inline-flex; 
+            align-items:center; 
+            justify-content:center; 
+            min-width:180px; 
+            padding:10px 15px; 
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius:10px; 
+            box-shadow: 0 6px 18px var(--shadow);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sponsor-item:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 12px 30px var(--shadow);
+            background: linear-gradient(135deg, rgba(52,152,219,0.1) 0%, rgba(231,76,60,0.05) 100%);
+        }
+
+        .sponsor-item img { 
+            max-width:150px; 
+            max-height:60px; 
+            object-fit:contain; 
+            display:block;
+            filter: brightness(1.1) contrast(1.05);
+            transition: filter 0.3s ease;
+        }
+
+        .sponsor-item:hover img {
+            filter: brightness(1.2) contrast(1.1);
+        }
+
+        .sponsor-track:hover { animation-play-state: paused; }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book"></i>
+                    Rango Library
+                </div>
+                <nav>
+                    <ul>
+                        <li><a data-page="home">Home</a></li>
+                        <li><a data-page="about">About Us</a></li>
+                            <li><a data-page="books">Books</a></li>
+                        <li><a data-page="services">Services</a></li>
+                        <li><a data-page="gallery">Gallery</a></li>
+                        <li><a data-page="get-involved">Get Involved</a></li>
+                        <li><a data-page="donate">Donate</a></li>
+                        <li><a data-page="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <button id="header-admin-btn" class="theme-btn" style="margin-left:8px; background:transparent; border:1px solid rgba(255,255,255,0.18);">Admin Access</button>
+                        <span id="admin-attempts-indicator-header" style="font-size:0.85rem; color:rgba(255,255,255,0.9); padding:4px 6px; border-radius:6px; background:rgba(0,0,0,0.12); display:inline-block;">Attempts: 5</span>
+                    </div>
+                    <div id="global-notice" style="margin-left:12px; display:none; padding:6px 10px; border-radius:6px; background:rgba(231,76,60,0.12); color:var(--accent); font-weight:700; font-size:0.9rem;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div id="hero-slider" class="hero-slider" aria-hidden="false"></div>
+        <div class="container">
+            <h1>Welcome to Rango Library</h1>
+            <p>Your gateway to knowledge, community, and endless possibilities. Discover a world of books, resources, and connections.</p>
+        </div>
+        <div class="hero-controls" id="hero-controls" aria-hidden="false"></div>
+    </section>
+
+    <main class="container">
+        <section id="home" class="page active">
+            <div class="section-title">
+                <h2>Welcome to Rango Library</h2>
+                <p>Explore our world of resources and community</p>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <i class="fas fa-book"></i>
+                    <h3>Vast Collection</h3>
+                    <p>Access thousands of books, e-books, and digital resources covering diverse topics and interests for all age groups.</p>
+                    <button class="btn" data-page="services">Learn More</button>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community</h3>
+                    <p>Join our vibrant community of readers, learners, and scholars. Participate in events, workshops, and discussions.</p>
+                    <button class="btn" data-page="get-involved">Get Involved</button>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Learning</h3>
+                    <p>Discover educational programs, literacy initiatives, and programs designed to foster lifelong learning.</p>
+                    <button class="btn" data-page="services">Explore</button>
+                </div>
+
+                <div class="card">
+                    <h3>Who We Are</h3>
+                    <p>Rango Library is a community-driven knowledge hub dedicated to fostering literacy, education, and informed decision-making among children and adolescents in Rango, Bugesera. We offer free access to books and educational materials while hosting expert-led programs, workshops, and events that empower young minds and nurture a culture of reading.</p>
+
+                    <h4 id="vision" style="margin-top:1rem;">Our Vision</h4>
+                    <p>A literate and informed generation of young Rwandans who have the knowledge and skills to shape their own futures.</p>
+
+                    <h4 id="mission" style="margin-top:1rem;">Our Mission</h4>
+                    <p>To bridge the education gap in rural communities by providing a safe, inclusive, and resourceful learning environment that supports literacy, school performance, and comprehensive SRH education.</p>
+
+                    <h4 style="margin-top:1rem;">Core Values</h4>
+                    <ul style="margin-top:0.5rem; list-style: none; padding: 0;">
+                        <li><strong>Accessibility</strong> – Ensuring every child has free access to knowledge.</li>
+                        <li><strong>Empowerment</strong> – Equipping young learners with the skills to succeed.</li>
+                        <li><strong>Innovation</strong> – Using technology and creative methods to enhance learning.</li>
+                        <li><strong>Integrity</strong> – Doing what’s right even when no one is watching.</li>
+                    </ul>
+
+                    <h4 id="srh" style="margin-top:1rem;">ASRH Education Programs</h4>
+                    <p>Tailored for adolescents and youth aged 10-24, our ASRH Education Programs provide information on puberty and sexual health as well as healthy relationships and consent among others.</p>
+
+                    <h4 id="events" style="margin-top:1rem;">Community Events</h4>
+                    <p>Include story nights, a space for storytelling, promoting literacy and cultural heritage. There are also writing competitions encouraging creative expression and communication skills among participants.</p>
+
+                    <h4 id="library-services" style="margin-top:1rem;">Library Services</h4>
+                    <p>Our library services currently offer a collection of more than 2,000 books spanning academic, ASRH, and general interest topics as well as digital resources for research and learning.</p>
+
+                    <h4 id="partners" style="margin-top:1rem;">Partners &amp; Sponsors</h4>
+                    <p>Rango Library is more than a library—it’s a community-driven initiative to transform the lives of rural adolescents and youth. By providing access to quality educational resources and Adolescent Sexual and Reproductive Health (ASRH) programs, we empower young minds to make informed decisions and build brighter futures.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="section-title">
+                <h2>About Rango Library</h2>
+                <p>Serving our community with passion and dedication</p>
+            </div>
+            <div style="text-align:center; margin-bottom:1.5rem;">
+                <strong>Jump to:</strong>
+                <a href="#vision" data-anchor="vision" data-page="about" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">Vision</a>
+                <a href="#mission" data-anchor="mission" data-page="about" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">Mission</a>
+                <a href="#srh" data-anchor="srh" data-page="services" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">SRH Programs</a>
+                <a href="#events" data-anchor="events" data-page="services" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">Events</a>
+                <a href="#library-services" data-anchor="library-services" data-page="about" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">Library Services</a>
+                <a href="#partners" data-anchor="partners" data-page="services" style="margin:0 8px; color:var(--secondary); text-decoration:underline;">Partners</a>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Who We Are</h3>
+                    <p>Rango Library is a community-driven knowledge hub dedicated to fostering literacy, education, and informed decision-making among children and adolescents in Rango, Bugesera. We offer free access to books and educational materials while hosting expert-led programs, workshops, and events that empower young minds and nurture a culture of reading.</p>
+
+                    <h4 style="margin-top:1rem;">Our Vision</h4>
+                    <p>A literate and informed generation of young Rwandans who have the knowledge and skills to shape their own futures.</p>
+
+                    <h4 style="margin-top:1rem;">Our Mission</h4>
+                    <p>To bridge the education gap in rural communities by providing a safe, inclusive, and resourceful learning environment that supports literacy, school performance, and comprehensive SRH education.</p>
+
+                    <h4 style="margin-top:1rem;">Core Values</h4>
+                    <ul style="margin-top:0.5rem; list-style: none; padding: 0;">
+                        <li><strong>Accessibility</strong> – Ensuring every child has free access to knowledge.</li>
+                        <li><strong>Empowerment</strong> – Equipping young learners with the skills to succeed.</li>
+                        <li><strong>Innovation</strong> – Using technology and creative methods to enhance learning.</li>
+                        <li><strong>Integrity</strong> – Doing what’s right even when no one is watching.</li>
+                    </ul>
+
+                    <h4 style="margin-top:1rem;">ASRH Education Programs</h4>
+                    <p>Tailored for adolescents and youth aged 10-24, our ASRH Education Programs provide information on puberty and sexual health as well as healthy relationships and consent among others.</p>
+
+                    <h4 style="margin-top:1rem;">Community Events</h4>
+                    <p>Include story nights, a space for storytelling, promoting literacy and cultural heritage. There are also writing competitions encouraging creative expression and communication skills among participants.</p>
+
+                    <h4 style="margin-top:1rem;">Library Services</h4>
+                    <p>Our library services currently offer a collection of more than 2,000 books spanning academic, ASRH, and general interest topics as well as digital resources for research and learning.</p>
+
+                    <h4 style="margin-top:1rem;">Partners &amp; Sponsors</h4>
+                    <p>Rango Library is more than a library—it’s a community-driven initiative to transform the lives of rural adolescents and youth. By providing access to quality educational resources and Adolescent Sexual and Reproductive Health (ASRH) programs, we empower young minds to make informed decisions and build brighter futures.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="page">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Have a look at our services &amp; programs</p>
+            </div>
+            <div class="content-grid">
+                <div class="card service-card">
+                    <i class="fas fa-heartbeat" aria-hidden="true" style="display:block; margin-bottom:12px; font-size:28px; color:var(--accent);"></i>
+                    <h4 id="srh">Sexual &amp; Reproductive Health (SRH) Education Programs</h4>
+                    <p>Tailored for adolescents and youth aged 10-24, our ASRH education programs provide critical information on topics such as puberty and sexual health, healthy relationships and consent, decision-making and life skills, and emotional well-being and mental health.</p>
+                </div>
+
+                <div class="card service-card">
+                    <i class="fas fa-film" aria-hidden="true" style="display:block; margin-bottom:12px; font-size:28px; color:var(--accent);"></i>
+                    <h4 id="events">Community Events &amp; Workshops</h4>
+                    <p><strong>Movie Nights:</strong> Screenings of educational films combined with discussions to enhance learning and engagement.</p>
+                    <p><strong>Story Nights:</strong> A space for storytelling, promoting literacy and cultural heritage.</p>
+                    <p><strong>Writing Competitions:</strong> Encouraging creative expression and communication skills among participants.</p>
+                </div>
+
+                <div class="card service-card">
+                    <i class="fas fa-book-open" aria-hidden="true" style="display:block; margin-bottom:12px; font-size:28px; color:var(--accent);"></i>
+                    <h4>Early Childhood Literacy &amp; School Support Program</h4>
+                    <p>Our library offers a collection of more than 2,000 books spanning academic, ASRH, and general interest topics, digital resources for research and learning, and a quiet, well-equipped study environment to support students and young learners.</p>
+                </div>
+
+                <div class="card service-card">
+                    <i class="fas fa-handshake" aria-hidden="true" style="display:block; margin-bottom:12px; font-size:28px; color:var(--accent);"></i>
+                    <h4 id="partners">Partners &amp; Sponsors</h4>
+                    <p>We collaborate with local and regional partners to expand access to educational materials and programming. If your organization would like to partner with Rango Library, please get in touch.</p>
+                    <button class="btn" data-page="contact">Talk to us</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="books" class="page">
+            <div class="section-title">
+                <h2>Our Books</h2>
+                <p>Search, filter, and explore available titles in our collection. Reserve a book and we'll hold it for pickup.</p>
+            </div>
+
+            <div class="books-controls">
+                <div class="search">
+                    <input id="books-search" class="form-control" placeholder="Search by title, author, or keyword..." />
+                    <button id="books-clear" class="btn">Clear</button>
+                </div>
+                <select id="books-category" class="form-control">
+                    <option value="all">All Categories</option>
+                    <option>Children</option>
+                    <option>Education</option>
+                    <option>ASRH</option>
+                    <option>Fiction</option>
+                    <option>Reference</option>
+                </select>
+                <select id="books-sort" class="form-control">
+                    <option value="category">Sort: Category</option>
+                    <option value="title">Sort: Title (A–Z)</option>
+                    <option value="author">Sort: Author</option>
+                    <option value="year">Sort: Year (newest)</option>
+                </select>
+            </div>
+
+            <div id="books-grid" class="books-grid">
+                <!-- Book cards rendered by JS -->
+            </div>
+        </section>
+
+        <section id="gallery" class="page">
+            <div class="section-title">
+                <h2>Gallery</h2>
+                <p>Explore the beauty of Rango Library</p>
+            </div>
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Gallery images from /assets/ will be rendered here -->
+            </div>
+        </section>
+
+        <section id="get-involved" class="page">
+            <div class="section-title">
+                <h2>Join Us in Building a Community That Reads, Learns & Thrives</h2>
+                <p>At Rango Library, we believe that access to knowledge can transform lives. Our volunteers make this mission possible.</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Why Volunteer?</h3>
+                    <p>Whether you’re passionate about literacy, education, community service, or simply want to make a positive impact, there is a place for you at Rango Library. Every day children, youth, and adults walk through our doors seeking a safe space to learn, explore, and imagine new possibilities.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Volunteer Opportunities</h3>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Reading & Literacy Support: read with children or help them practice language skills.</li>
+                        <li>Creative & Arts Activities: lead storytelling sessions, drawing, painting, or craft workshops.</li>
+                        <li>Tutoring & Academic Support: provide basic tutoring in English, Maths & Science.</li>
+                        <li>Digital Skills Support: teach typing, internet use, and basic software skills.</li>
+                        <li>Administration & Library Support: help with shelving, circulation, and event coordination.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Talk To Us</h3>
+                    <p>Collaborate with us to expand our impact. If you want to volunteer or partner, please get in touch using any of the options below.</p>
+                    <div style="margin-top:1rem; display:flex; gap:10px; flex-wrap:wrap;">
+                        <a class="btn" href="https://wa.me/250785383897" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+                        <a class="btn" href="tel:+250785383897">Call Us</a>
+                        <a class="btn btn-secondary" href="mailto:info@rangolibrary.org">Email Us</a>
+                        <button class="btn" data-page="contact">Fill Contact Form</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Donate — Help Others</h3>
+                    <p>Your donations help us provide books, ASRH programs, and community events for children and youth. You can donate using MTN or Airtel mobile money to the number below or use our contact form to arrange larger gifts.</p>
+                    <p style="margin-top:0.5rem;"><strong>Mobile Money Number:</strong> <a href="tel:+250785383897">+250 785 383 897</a></p>
+                    <div style="margin-top:1rem; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn" data-donate="mtn">Donate via MTN</button>
+                        <button class="btn" data-donate="airtel">Donate via Airtel</button>
+                        <button class="btn btn-secondary" data-page="contact" id="donate-contact">Donate via Contact Form</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="donate" class="page">
+            <div class="section-title">
+                <h2>Support Rango Library</h2>
+                <p>Your generous donation helps us provide books, ASRH programs, and community events for children and youth.</p>
+            </div>
+            <div class="contact-form">
+                <div class="message" id="donate-message"></div>
+                <form id="donate-form">
+                    <div class="form-group">
+                        <label for="donate-name">Your Name *</label>
+                        <input type="text" id="donate-name" class="form-control" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donate-email">Email *</label>
+                        <input type="email" id="donate-email" class="form-control" placeholder="Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donate-phone">Phone Number *</label>
+                        <input type="tel" id="donate-phone" class="form-control" placeholder="+250 xxx xxx xxx" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donate-amount">Donation Amount (RWF) *</label>
+                        <input type="number" id="donate-amount" class="form-control" placeholder="e.g., 5000" min="1000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donate-method">Preferred Donation Method *</label>
+                        <select id="donate-method" class="form-control" required>
+                            <option value="">-- Select Method --</option>
+                            <option value="MTN Mobile Money">MTN Mobile Money</option>
+                            <option value="Airtel Money">Airtel Money</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donate-message-text">Message (Optional)</label>
+                        <textarea id="donate-message-text" class="form-control" placeholder="Tell us why you're donating or any special message..."></textarea>
+                    </div>
+
+                    <p style="margin-bottom:1rem; color:var(--muted); font-size:0.95rem;"><i class="fas fa-info-circle"></i> After you submit, we'll contact you via WhatsApp to complete your donation.</p>
+
+                    <button type="submit" class="btn" style="width: 100%">Submit Donation & Contact via WhatsApp</button>
+                </form>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Donation Methods</h3>
+                    <div class="content-grid">
+                        <div class="card">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <h4>Mobile Money</h4>
+                            <p><strong>Account Number:</strong> <a href="tel:+250785383897">+250 785 383 897</a></p>
+                            <p>MTN Mobile Money & Airtel Money accepted.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-university" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <h4>Bank Transfer</h4>
+                            <p><strong>Contact us</strong> for bank transfer details.</p>
+                            <p>Large donations via bank transfer available upon request.</p>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-whatsapp" style="font-size: 2rem; color: #25D366; margin-bottom: 1rem;"></i>
+                            <h4>Direct Contact</h4>
+                            <p><strong>WhatsApp:</strong> <a href="https://wa.me/250785383897" target="_blank" rel="noopener noreferrer">+250 785 383 897</a></p>
+                            <p>Message us directly to arrange donation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="page">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage library resources and announcements</p>
+            </div>
+            <div class="contact-form" style="max-width:900px;">
+                <div class="message" id="admin-message"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                    <h3 style="margin:0;">Welcome, Admin</h3>
+                    <button id="admin-logout" class="btn" style="background:#c0392b;">Logout</button>
+                </div>
+
+                <!-- Add New Book Form -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--secondary);">
+                    <h3>Add New Book</h3>
+                    <form id="admin-add-book">
+                        <div class="form-group">
+                            <label for="book-title">Book Title *</label>
+                            <input type="text" id="book-title" class="form-control" placeholder="Enter book title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-author">Author *</label>
+                            <input type="text" id="book-author" class="form-control" placeholder="Author name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-year">Year Published *</label>
+                            <input type="number" id="book-year" class="form-control" placeholder="e.g., 2025" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-category">Category *</label>
+                            <select id="book-category" class="form-control" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="Children">Children</option>
+                                <option value="Education">Education</option>
+                                <option value="ASRH">ASRH</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Reference">Reference</option>
+                                <option value="Health">Health</option>
+                                <option value="Business">Business</option>
+                                <option value="Self-Help">Self-Help</option>
+                                <option value="Art">Art</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                                <option value="Poetry">Poetry</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Cooking">Cooking</option>
+                                <option value="Philosophy">Philosophy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-summary">Summary *</label>
+                            <textarea id="book-summary" class="form-control" placeholder="Book summary or description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-available">
+                                <input type="checkbox" id="book-available" checked> Available for reservation
+                            </label>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Add Book to Library</button>
+                    </form>
+                </div>
+
+                <!-- Add Announcement Form -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--accent);">
+                    <h3>Post Announcement</h3>
+                    <form id="admin-add-announcement">
+                        <div class="form-group">
+                            <label for="announcement-title">Announcement Title *</label>
+                            <input type="text" id="announcement-title" class="form-control" placeholder="e.g., Summer Reading Program Starts" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="announcement-content">Announcement Content *</label>
+                            <textarea id="announcement-content" class="form-control" placeholder="Write your announcement here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%; background:var(--accent);">Post Announcement</button>
+                    </form>
+                </div>
+
+                <!-- View Announcements -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--accent);">
+                    <h3>Recent Announcements</h3>
+                    <div id="announcements-list" style="max-height:400px; overflow-y:auto;">
+                        <p style="color:var(--muted);">No announcements yet.</p>
+                    </div>
+                </div>
+
+                <!-- Manage Books -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--secondary);">
+                    <h3>Manage Books in Library</h3>
+                    <p style="color:var(--muted); margin-bottom:1rem;">View, edit, or delete books from the collection.</p>
+                    <div id="manage-books-list" style="max-height:500px; overflow-y:auto;">
+                        <p style="color:var(--muted);">Loading books...</p>
+                    </div>
+                </div>
+
+                <!-- Bulk Import Books -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--secondary);">
+                    <h3>Bulk Import Books (CSV)</h3>
+                    <p style="color:var(--muted); margin-bottom:1rem;">Upload a CSV file with columns: title, author, year, category, summary, available</p>
+                    <form id="bulk-import-form">
+                        <div class="form-group">
+                            <label for="csv-file">Choose CSV File *</label>
+                            <input type="file" id="csv-file" class="form-control" accept=".csv" required>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Import Books</button>
+                    </form>
+                </div>
+
+                <!-- Announcements - Send via WhatsApp -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--accent);">
+                    <h3>Send Announcement via WhatsApp</h3>
+                    <form id="whatsapp-announce-form">
+                        <div class="form-group">
+                            <label for="whatsapp-phone">Your WhatsApp Phone Number (with +country code) *</label>
+                            <input type="text" id="whatsapp-phone" class="form-control" placeholder="+250785383897" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp-announcement">Select Announcement to Send *</label>
+                            <select id="whatsapp-announcement" class="form-control" required>
+                                <option value="">-- No announcements --</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%; background:var(--accent);">Send via WhatsApp</button>
+                    </form>
+                </div>
+
+                <!-- Export Requests -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--secondary);">
+                    <h3>Export User Requests</h3>
+                    <p style="color:var(--muted); margin-bottom:1rem;">Download all contact submissions and donation requests as CSV.</p>
+                    <button id="export-requests-btn" class="btn" style="width:100%;">Export Requests to CSV</button>
+                </div>
+
+                <!-- Change Admin Password -->
+                <div style="margin-bottom:3rem; padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid #f39c12;">
+                    <h3>Change Admin Password</h3>
+                    <form id="change-password-form">
+                        <div class="form-group">
+                            <label for="current-password">Current Password *</label>
+                            <input type="password" id="current-password" class="form-control" placeholder="Enter current password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">New Password *</label>
+                            <input type="password" id="new-password" class="form-control" placeholder="Enter new password (min 8 chars)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password *</label>
+                            <input type="password" id="confirm-password" class="form-control" placeholder="Confirm new password" required>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%; background:#f39c12;">Update Password</button>
+                    </form>
+                </div>
+
+                <!-- View Requests -->
+                <div style="padding:2rem; background:var(--surface); border-radius:8px; border-left:4px solid var(--secondary);">
+                    <h3>User Requests &amp; Submissions</h3>
+                    <p style="color:var(--muted); margin-bottom:1rem;">Contact form submissions and book reservations logged here.</p>
+                    <div id="requests-list" style="max-height:400px; overflow-y:auto;">
+                        <p style="color:var(--muted);">No requests logged yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-form">
+                <div class="message" id="contact-message"></div>
+                <div id="donation-info" style="display:none; margin-bottom:1rem; padding:1rem; border-radius:6px; background: rgba(52,152,219,0.06); color:var(--text);">
+                    <!-- Filled dynamically when user clicks Donate -->
+                </div>
+                <form id="contact-form">
+                    <p style="margin-bottom:1rem;">Prefer quick contact? Message us on WhatsApp at <a href="https://wa.me/250785383897" target="_blank" rel="noopener noreferrer">+250 785 383 897</a>, <a href="tel:+250785383897">call us</a>, or email <a href="mailto:info@rangolibrary.org">info@rangolibrary.org</a>.</p>
+
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designation">Designation</label>
+                        <input type="text" id="designation" class="form-control" placeholder="Inquirer / Volunteer / Organization">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="heard">How did you hear about us?</label>
+                        <select id="heard" class="form-control">
+                            <option>Social media</option>
+                            <option>Friend/Referral</option>
+                            <option>Google</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%">Send Now</button>
+                </form>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Get in Touch</h3>
+                    <p><strong>Address:</strong> Bugesera District, Mareba Sector, Rwanda</p>
+                    <p><strong>Phone:</strong> <a href="tel:+250785383897">+250 785 383 897</a></p>
+                    <p><strong>Email:</strong> info@rangolibrary.org</p>
+                    <p><strong>Hours:</strong> Monday - Friday: 9AM - 6PM | Saturday: 10AM - 4PM | Sunday: Closed</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sponsors slider (visible on all pages) -->
+    <div class="sponsor-strip">
+        <div class="container sponsor-track-wrap">
+            <div id="sponsor-track" class="sponsor-track" aria-hidden="false">
+                <!-- Primary set -->
+                <a class="sponsor-item" href="https://www.imbutofoundation.org" title="Imbuto Foundation" target="_blank" rel="noopener noreferrer"><img src="https://images.squarespace-cdn.com/content/v1/51c978eee4b0f0514253c0ac/26a1a84d-17ad-4666-a6df-cf076e22a310/imbotu-768x345.png" alt="Imbuto Foundation logo"></a>
+                <a class="sponsor-item" href="https://bpn.org.rw" title="BPN" target="_blank" rel="noopener noreferrer"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTKmNHJo7DOBPGYfUPxK0iAdVafa3nqicEqg&s" alt="BPN logo"></a>
+                <a class="sponsor-item" href="https://www.imbutofoundation.org/friends" title="UBPFriends of Imbuto" target="_blank" rel="noopener noreferrer"><img src="https://images.squarespace-cdn.com/content/v1/51c978eee4b0f0514253c0ac/26a1a84d-17ad-4666-a6df-cf076e22a310/imbotu-768x345.png" alt="UBP Friends of Imbuto logo"></a>
+                <a class="sponsor-item" href="https://accelerator.rw" title="Accelerator" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt="Accelerator logo"></a>
+                <!-- Duplicate set for seamless loop -->
+                <a class="sponsor-item" href="https://www.imbutofoundation.org" title="Imbuto Foundation" target="_blank" rel="noopener noreferrer"><img src="https://images.squarespace-cdn.com/content/v1/51c978eee4b0f0514253c0ac/26a1a84d-17ad-4666-a6df-cf076e22a310/imbotu-768x345.png" alt="Imbuto Foundation logo"></a>
+                <a class="sponsor-item" href="https://bpn.org.rw" title="BPN" target="_blank" rel="noopener noreferrer"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTKmNHJo7DOBPGYfUPxK0iAdVafa3nqicEqg&s" alt="BPN logo"></a>
+                <a class="sponsor-item" href="https://www.unfpa.org/" title="UNFPA RWANDA" target="_blank" rel="noopener noreferrer"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQByOcsEhqdNgINm9is2_DE-nlMqkgzT54D8A&s" alt="UBP Friends of Imbuto logo"></a>
+                <a class="sponsor-item" href="https://accelerator.rw" title="Accelerator" target="_blank" rel="noopener noreferrer"><img src="data:image/png;base64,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" alt="Accelerator logo"></a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a data-page="home">Home</a></li>
+                        <li><a data-page="about">About Us</a></li>
+                        <li><a data-page="services">Services</a></li>
+                        <li><a data-page="gallery">Gallery</a></li>
+                                <li><a data-page="books">Books</a></li>
+                        <li><a data-page="donate">Donate</a></li>
+                    </ul>
+                    <p style="margin-top:12px; font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+                        <button id="admin-login-prompt" style="background:none; border:none; color:#ecf0f1; cursor:pointer; text-decoration:underline; padding:0; margin:0;">Admin Access</button>
+                        <span id="admin-attempts-indicator-footer" style="font-size:0.85rem; color:#ecf0f1; padding:4px 6px; border-radius:6px; background:rgba(0,0,0,0.12);">Attempts: 5</span>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Get Involved</h3>
+                    <ul>
+                        <li><a href="#">Volunteer</a></li>
+                        <li><a href="#">Donate</a></li>
+                        <li><a href="#">Join Events</a></li>
+                        <li><a href="#">Book Clubs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Bugesera District, Mareba Sector, Rwanda<br>Knowledge City, KC 12345</p>
+                    <p><strong>Phone:</strong> (+250) +785383897<br><strong>Email:</strong> info@rangolibrary.org</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/" title="Twitter" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rango Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Book data and rendering for Books page (uses local covers in /assets/) */
+        // Helper: generate an SVG data-URL cover (shared global so runtime can generate when JSON lacks covers)
+        function generateCoverDataUrl(title, author, category, index) {
+            const w = 600, h = 900;
+            const palette = ['#ff6b6b','#4ecdc4','#556270','#c7f464','#ffa502','#3742fa','#ff7f50','#2ed573','#70a1ff','#a29bfe','#f19066','#eccc68'];
+            const bg = palette[index % palette.length];
+            const accent = '#ffffff';
+            const safeTitle = escapeXml(title || 'Untitled');
+            const safeAuthor = escapeXml(author || 'Unknown');
+            const safeCategory = escapeXml(category || 'General');
+            const fontFamily = 'Segoe UI, Roboto, Arial, sans-serif';
+            const svg = `<?xml version='1.0' encoding='utf-8'?><svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+                    <rect width='100%' height='100%' fill='${bg}' />
+                    <rect x='0' y='0' width='100%' height='70' fill='rgba(0,0,0,0.12)' />
+                    <text x='30' y='120' font-family='${fontFamily}' font-size='34' fill='${accent}' font-weight='700'>${safeTitle}</text>
+                    <text x='30' y='170' font-family='${fontFamily}' font-size='18' fill='${accent}' opacity='0.95'>by ${safeAuthor}</text>
+                    <rect x='30' y='720' rx='6' ry='6' width='540' height='60' fill='rgba(0,0,0,0.14)' />
+                    <text x='60' y='760' font-family='${fontFamily}' font-size='16' fill='${accent}'>${safeCategory}</text>
+                    <text x='30' y='820' font-family='${fontFamily}' font-size='12' fill='${accent}' opacity='0.9'>Rango Library</text>
+                </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function escapeXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+        // Build BOOKS using programmatically generated SVG covers (data URLs)
+        const DEFAULT_BOOKS = (function(){
+            const TOPICS = ['Love','Hobbies','Science','Geography','Theology','Kids','Philosophy','Fiction','Education','ASRH','Reference','Health','Business','Self-Help','Art','Technology','History','Poetry','Travel','Cooking'];
+
+            function pad(n, len=4){ return String(n).padStart(len, '0'); }
+
+            // Return a data URL that contains an SVG cover for a book
+            function generateCoverDataUrl(title, author, category, index) {
+                const w = 600, h = 900;
+                const palette = ['#ff6b6b','#4ecdc4','#556270','#c7f464','#ffa502','#3742fa','#ff7f50','#2ed573','#70a1ff','#a29bfe','#f19066','#eccc68'];
+                const bg = palette[index % palette.length];
+                const accent = '#ffffff';
+                const safeTitle = escapeXml(title || 'Untitled');
+                const safeAuthor = escapeXml(author || 'Unknown');
+                const safeCategory = escapeXml(category || 'General');
+                const fontFamily = 'Segoe UI, Roboto, Arial, sans-serif';
+                const svg = `<?xml version='1.0' encoding='utf-8'?><svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'>
+                    <rect width='100%' height='100%' fill='${bg}' />
+                    <rect x='0' y='0' width='100%' height='70' fill='rgba(0,0,0,0.12)' />
+                    <text x='30' y='120' font-family='${fontFamily}' font-size='34' fill='${accent}' font-weight='700'>${safeTitle}</text>
+                    <text x='30' y='170' font-family='${fontFamily}' font-size='18' fill='${accent}' opacity='0.95'>by ${safeAuthor}</text>
+                    <rect x='30' y='720' rx='6' ry='6' width='540' height='60' fill='rgba(0,0,0,0.14)' />
+                    <text x='60' y='760' font-family='${fontFamily}' font-size='16' fill='${accent}'>${safeCategory}</text>
+                    <text x='30' y='820' font-family='${fontFamily}' font-size='12' fill='${accent}' opacity='0.9'>Rango Library</text>
+                </svg>`;
+                return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+            }
+
+            function escapeXml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+            // First, create nine real entries (use generated covers)
+            const localMeta = [
+                {id:'b1', title:'Understanding Organizations', author:'Udo Staber', year:2017, category:'Reference', summary:'Organizational theories and images.'},
+                {id:'b2', title:'Applied Psychology in Talent Management', author:'Wayne F. Cascio', year:2016, category:'Education', summary:'Psychology applications for HR and talent development.'},
+                {id:'b3', title:'Data Money', author:'Koray Caliskan', year:2020, category:'Reference', summary:'Markets and blockchain perspectives.'},
+                {id:'b4', title:'The Four Workarounds', author:'Paulo Savaaget', year:2015, category:'Business', summary:'How organisations tackle complex problems.'},
+                {id:'b5', title:'Stress and Well-Being in the Public Sector', author:'Ronald J Burke', year:2018, category:'Health', summary:'Public sector wellbeing research.'},
+                {id:'b6', title:'The Art of Exploration', author:'Unknown', year:2019, category:'Nonfiction', summary:'A collection of essays and reflections.'},
+                {id:'b7', title:'Project Management Essentials', author:'C. P. Smith', year:2014, category:'Reference', summary:'Practical guide to managing projects.'},
+                {id:'b8', title:'Mindful Teacher', author:'R. Peterson', year:2013, category:'Education', summary:'Approaches to mindful teaching and learning.'},
+                {id:'b9', title:'The Art of a Successful Life', author:'Various', year:2012, category:'Self-Help', summary:'Essays and advice on life and success.'}
+            ];
+
+            const books = localMeta.map((m, idx) => ({
+                id: m.id,
+                title: m.title,
+                author: m.author,
+                year: m.year,
+                category: m.category || 'General',
+                cover: generateCoverDataUrl(m.title, m.author, m.category, idx+1),
+                summary: m.summary || '',
+                available: true
+            }));
+
+            // Add 200 generated sample books with unique SVG covers
+            const sampleCount = 200;
+            for (let i = 1; i <= sampleCount; i++) {
+                const n = i + 9; // offset so covers differ from initial 9
+                const topic = TOPICS[(i-1) % TOPICS.length];
+                const title = `Sample Book ${i}`;
+                const author = `Author ${i}`;
+                books.push({
+                    id: 's' + String(i).padStart(4,'0'),
+                    title: title,
+                    author: author,
+                    year: 1990 + (i % 35),
+                    category: topic,
+                    cover: generateCoverDataUrl(title, author, topic, n),
+                    summary: `This is a sample listing for ${title}. Replace with real metadata when available.`,
+                    available: (i % 7) !== 0
+                });
+            }
+
+            return books;
+        })();
+
+        // Runtime loader: try to fetch `books.json` (exported file). If present, use it and generate covers for records missing a cover.
+        let BOOKS = [];
+        async function loadBooks() {
+            try {
+                const res = await fetch('books.json', {cache: 'no-store'});
+                if (res.ok) {
+                    const remote = await res.json();
+                    BOOKS = remote.map((b, idx) => {
+                        // If remote record lacks a usable cover, generate one client-side
+                        if (!b.cover || b.cover === '' || b.cover === null) {
+                            try { b.cover = generateCoverDataUrl(b.title, b.author, b.category || 'General', idx + 1); } catch(e) { b.cover = '' }
+                        }
+                        return b;
+                    });
+                    return;
+                }
+            } catch (e) {
+                // fetch failed — fall back to defaults below
+            }
+            // fallback to embedded defaults
+            BOOKS = DEFAULT_BOOKS.slice();
+        }
+
+        // Gather all images from assets/ (exclude sponsor logos) and render into the gallery
+        const GALLERY_IMAGES = [
+            'assets/photo1.png','assets/photo2.png','assets/photo3.png','assets/photo4.png','assets/photo5.png','assets/photo6.png','assets/photo7.png','assets/photo8.png','assets/photo9.png',
+            'assets/unfra.png',
+            'assets/WhatsApp Image 2025-11-30 at 13.29.30.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.31.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.33.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.37 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.37.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.52.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.53.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.55.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.56.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.57 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.57.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.58.jpeg','assets/WhatsApp Image 2025-11-30 at 13.29.59.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.01 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.01.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.02 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.02.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.03 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.03 (2).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.03.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.04.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.05.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.06 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.06 (2).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.06.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.07.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.08 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.08.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.09.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.11.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.12.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.13.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.14.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.15.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.16.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.20 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.20.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.22 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.22.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.23 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.23.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.24.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.25 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.25.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.26 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.26.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.27.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.28 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.28.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.29 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.29.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.30.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.31 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.31.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.32 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.32.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.33.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.34.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.35 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.35.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.36 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.36.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.37.jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.38 (1).jpeg','assets/WhatsApp Image 2025-11-30 at 13.30.38.jpeg'
+        ];
+
+        // Optional: human-friendly captions for specific files (filename -> {title, meta})
+        const GALLERY_CAPTIONS = {
+            'photo1.png': { title: 'Story Night — Children Reading', meta: 'Community event • Rango Library' },
+            'photo2.png': { title: 'SRH Workshop', meta: 'ASRH session with youth' },
+            'photo3.png': { title: 'Learning Through Play', meta: 'Early childhood program' },
+            'photo4.png': { title: 'Community Health Outreach', meta: 'Local volunteers & partners' },
+            'photo5.png': { title: 'Reference Corner', meta: 'Collection highlights' },
+            'photo6.png': { title: 'Creative Writing Session', meta: 'Youth writers workshop' },
+            'photo7.png': { title: 'Library Volunteers', meta: 'Shelving & outreach' },
+            'photo8.png': { title: 'Reading Circle', meta: 'Storytelling session' },
+            'photo9.png': { title: 'Book Donation Day', meta: 'Community donations' },
+            'unfra.png': { title: 'UNFPA Visit', meta: 'Partner Visit' }
+        };
+
+        // Build a friendly caption object from a filename when no explicit mapping exists
+        function formatCaptionFromFilename(src) {
+            const filename = (src || '').split('/').pop() || '';
+            const key = filename;
+            if (GALLERY_CAPTIONS[key]) return GALLERY_CAPTIONS[key];
+
+            // Remove extension
+            let name = filename.replace(/\.[^/.]+$/, '');
+            // Remove common camera/WhatsApp prefixes and date/time fragments
+            name = name.replace(/WhatsApp Image\s*\d{4}-\d{2}-\d{2}\s*at\s*\d{1,2}\.\d{2}\.\d{2}/i, '');
+            // remove leftover timestamps like '13.29.30' or '(1)'
+            name = name.replace(/\(.*?\)/g, '');
+            name = name.replace(/\d{1,2}\.\d{2}\.\d{2}/g, '');
+            // Replace separators with space
+            name = name.replace(/[_-]+/g, ' ');
+            // Collapse spaces
+            name = name.replace(/\s+/g, ' ').trim();
+            if (!name) name = 'Rango Library';
+            // Title case (simple)
+            name = name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            return { title: name, meta: '' };
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('books-grid');
+            if (!grid) return;
+            const q = (document.getElementById('books-search') || {}).value || '';
+            const cat = (document.getElementById('books-category') || {}).value || 'all';
+            const sort = (document.getElementById('books-sort') || {}).value || 'title';
+
+            let items = BOOKS.slice();
+            // filter
+            if (q) {
+                const qq = q.toLowerCase();
+                items = items.filter(b => (b.title + ' ' + b.author + ' ' + b.summary).toLowerCase().includes(qq));
+            }
+            if (cat && cat !== 'all') items = items.filter(b => b.category === cat);
+
+            // sort
+            items.sort((a,b)=>{
+                if (sort === 'category') return (a.category||'').toString().localeCompare((b.category||'').toString());
+                if (sort === 'title') return a.title.localeCompare(b.title);
+                if (sort === 'author') return a.author.localeCompare(b.author);
+                if (sort === 'year') return b.year - a.year;
+                return 0;
+            });
+
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:var(--muted);">No books found.</p>';
+                return;
+            }
+
+            items.forEach(b => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                const cover = escapeHtml(b.cover || '');
+                const title = escapeHtml(b.title);
+                const author = escapeHtml(b.author);
+                const year = escapeHtml(b.year);
+                const category = escapeHtml(b.category || 'General');
+                const summary = String(b.summary || '');
+                const safeSummary = escapeHtml(summary);
+                // compute truncated preview (keep whole words)
+                let truncated = safeSummary;
+                const maxChars = 260;
+                if (safeSummary.length > maxChars) {
+                    truncated = safeSummary.slice(0, maxChars);
+                    // cut back to last space to avoid mid-word
+                    const lastSpace = truncated.lastIndexOf(' ');
+                    if (lastSpace > 100) truncated = truncated.slice(0, lastSpace) + '…';
+                }
+                const available = b.available ? true : false;
+
+                card.innerHTML = `
+                    <img class="book-cover lazy-cover" data-src="${cover}" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='10'%20height='14'%3E%3Crect%20width='10'%20height='14'%20fill='%23eee'%20%2F%3E%3C%2Fsvg%3E" loading="lazy" alt="${title} cover">
+                    <div class="book-meta">
+                        <h4>${title}</h4>
+                        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                            <div style="color:var(--muted); font-size:0.95rem;">${author} · ${year}</div>
+                            <div class="book-badges">
+                                <span class="badge">${category}</span>
+                                <span class="badge ${available? 'available':'unavailable'}">${available? 'Available':'Checked out'}</span>
+                            </div>
+                        </div>
+                        <p class="book-summary ${safeSummary.length > maxChars ? 'collapsed' : 'expanded'}" data-full="${escapeHtml(summary)}" data-trunc="${escapeHtml(truncated)}">${escapeHtml(truncated)}</p>
+                        ${ safeSummary.length > maxChars ? '<button class="read-more" aria-expanded="false">Read more</button>' : '' }
+                        <div class="book-actions">
+                            <button class="btn" data-book-id="${b.id}">View Details</button>
+                            <button class="btn" style="background:${available? 'var(--accent)':'#888'}" data-reserve-id="${b.id}" ${available? '':'disabled'}>${available? 'Reserve':'Unavailable'}</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // After nodes are added, wire read-more toggles and lazy image loading
+            setupReadMoreToggles();
+            observeLazyCovers();
+
+            // attach detail and reserve handlers
+            grid.querySelectorAll('button[data-book-id]').forEach(btn=>{
+                btn.addEventListener('click', function(){ openBookModal(this.getAttribute('data-book-id')); });
+            });
+            grid.querySelectorAll('button[data-reserve-id]').forEach(btn=>{
+                btn.addEventListener('click', function(){
+                    const id = this.getAttribute('data-reserve-id');
+                    try { localStorage.setItem('book_prefill', id); } catch(e){}
+                    showPage('contact');
+                    setTimeout(()=> applyBookPrefill(), 150);
+                });
+            });
+        }
+
+        // Render the gallery from the GALLERY_IMAGES list
+        // Files used as book covers (do not show these in gallery)
+        const COVER_FILES = ['photo1.png','photo2.png','photo3.png','photo4.png','photo5.png','photo6.png','photo7.png','photo8.png','photo9.png','unfra.png'];
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            GALLERY_IMAGES.forEach(src => {
+                // Hide cover images from gallery - they are shown on Books page instead
+                const filename = (src || '').split('/').pop() || '';
+                if (COVER_FILES.includes(filename)) return; // skip
+
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                const img = document.createElement('img');
+                img.src = src;
+                // prevent exposing raw filenames in alt/title when interacting; use generic alt
+                img.alt = 'Rango Library photo';
+
+                // Create overlay with structured caption (title + optional meta)
+                const overlay = document.createElement('div');
+                overlay.className = 'gallery-overlay';
+                const cap = formatCaptionFromFilename(src);
+                const titleEl = document.createElement('div');
+                titleEl.className = 'caption-title';
+                titleEl.innerHTML = escapeHtml(cap.title || '');
+                overlay.appendChild(titleEl);
+                if (cap.meta) {
+                    const metaEl = document.createElement('div');
+                    metaEl.className = 'caption-meta';
+                    metaEl.innerHTML = escapeHtml(cap.meta);
+                    overlay.appendChild(metaEl);
+                }
+
+                item.appendChild(img);
+                item.appendChild(overlay);
+                grid.appendChild(item);
+            });
+        }
+
+        function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        // Book modal
+        function openBookModal(id) {
+            const book = BOOKS.find(b=>b.id===id);
+            if (!book) return;
+            let modal = document.getElementById('book-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'book-modal';
+                modal.className = 'modal';
+                modal.innerHTML = `
+                    <div class="modal-card">
+                        <button class="modal-close" aria-label="Close">&times;</button>
+                        <div class="modal-inner">
+                            <div>
+                                <img class="modal-cover" src="" alt="cover">
+                            </div>
+                            <div>
+                                <h3 id="modal-title"></h3>
+                                <p id="modal-author" style="color:var(--muted);"></p>
+                                <p id="modal-summary" style="margin-top:12px"></p>
+                                <p id="modal-availability" style="margin-top:12px"></p>
+                                <div style="margin-top:14px; display:flex; gap:10px;">
+                                    <button id="modal-reserve" class="btn">Reserve</button>
+                                    <button id="modal-contact" class="btn btn-secondary">Contact Library</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                modal.querySelector('.modal-close').addEventListener('click', ()=> modal.remove());
+                modal.addEventListener('click', (ev)=>{ if (ev.target === modal) modal.remove(); });
+            }
+            modal.querySelector('.modal-cover').src = book.cover;
+            modal.querySelector('#modal-title').textContent = book.title;
+            modal.querySelector('#modal-author').textContent = `Author: ${book.author} · ${book.year} · ${book.category}`;
+            modal.querySelector('#modal-summary').textContent = book.summary;
+            modal.querySelector('#modal-availability').textContent = book.available? 'Available for reservation' : 'Currently checked out';
+            const reserveBtn = modal.querySelector('#modal-reserve');
+            reserveBtn.disabled = !book.available;
+            reserveBtn.style.background = book.available ? 'var(--accent)' : '#888';
+            reserveBtn.onclick = function(){ try { localStorage.setItem('book_prefill', book.id); } catch(e){}; modal.remove(); showPage('contact'); setTimeout(()=> applyBookPrefill(),150); };
+            modal.querySelector('#modal-contact').onclick = function(){ modal.remove(); showPage('contact'); };
+        }
+
+        // Apply book prefill when arriving at contact page
+        function applyBookPrefill() {
+            try {
+                const id = localStorage.getItem('book_prefill');
+                if (!id) return;
+                const b = BOOKS.find(x=>x.id===id);
+                if (!b) return;
+                const donationInfo = document.getElementById('donation-info');
+                if (donationInfo) {
+                    donationInfo.style.display = 'block';
+                    donationInfo.innerHTML = `<strong>Reservation:</strong> You are reserving <em>${escapeHtml(b.title)}</em> by ${escapeHtml(b.author)}. Please complete the form and we will hold the book for you for 3 days.`;
+                }
+                const subjectEl = document.getElementById('subject');
+                const messageEl = document.getElementById('message');
+                if (subjectEl) subjectEl.value = `Reservation: ${b.title}`;
+                if (messageEl) messageEl.value = `Hello, I would like to reserve the book "${b.title}" by ${b.author}. I will pick it up at the library during opening hours.`;
+            } catch(e){}
+        }
+
+        // Wire books page controls
+        document.addEventListener('DOMContentLoaded', async function(){
+            const search = document.getElementById('books-search');
+            const cat = document.getElementById('books-category');
+            const sort = document.getElementById('books-sort');
+            const clear = document.getElementById('books-clear');
+            if (search) search.addEventListener('input', ()=> renderBooks());
+            if (cat) cat.addEventListener('change', ()=> renderBooks());
+            if (sort) sort.addEventListener('change', ()=> renderBooks());
+            if (clear) clear.addEventListener('click', ()=>{ if (search) search.value=''; if (cat) cat.value='all'; if (sort) sort.value='category'; renderBooks(); });
+            await loadBooks();
+            renderBooks();
+            renderGallery();
+        });
+
+        // Page Navigation
+        document.querySelectorAll('a[data-page], button[data-page]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        function showPage(pageId) {
+            // Hide all pages and clear any inline display to ensure consistent behavior
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+                try { page.style.display = 'none'; } catch (e) {}
+            });
+
+            const page = document.getElementById(pageId);
+            if (page) {
+                page.classList.add('active');
+                try { page.style.display = 'block'; } catch (e) {}
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Contact Form Submission (sends prefilled message to WhatsApp)
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const messageEl = document.getElementById('contact-message');
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const designation = (document.getElementById('designation') || {}).value || '';
+                const heard = (document.getElementById('heard') || {}).value || '';
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    messageEl.textContent = 'Please fill in all required fields (Name, Email, Subject, Message).';
+                    messageEl.className = 'message error';
+                    messageEl.style.display = 'block';
+                    return;
+                }
+
+                // Build WhatsApp message
+                const whatsappNumber = '250785383897'; // international format without +
+                let text = 'New message from Rango Library website:\n';
+                text += `Name: ${name}\n`;
+                if (designation) text += `Designation: ${designation}\n`;
+                if (heard) text += `Heard about us via: ${heard}\n`;
+                text += `Email: ${email}\n`;
+                text += `Subject: ${subject}\n`;
+                text += `Message: ${message}`;
+
+                const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+                // Try to open WhatsApp in a new tab/window so the admin can see the message
+                window.open(waUrl, '_blank');
+
+                // Show friendly confirmation to the visitor
+                messageEl.textContent = 'Opening WhatsApp with your message. If nothing happens, please contact us directly at +250 785 383 897 or info@rangolibrary.org';
+                messageEl.className = 'message success';
+                messageEl.style.display = 'block';
+
+                // Reset form after short delay so user can see confirmation
+                setTimeout(() => {
+                    contactForm.reset();
+                    try { localStorage.removeItem('donation_prefill'); } catch (e) {}
+                    const donationInfo = document.getElementById('donation-info');
+                    if (donationInfo) donationInfo.style.display = 'none';
+                }, 800);
+            });
+        }
+
+        // Donate buttons: set a donation prefill and navigate to contact page
+        document.querySelectorAll('[data-donate]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const provider = this.getAttribute('data-donate'); // 'mtn' or 'airtel'
+                try { localStorage.setItem('donation_prefill', provider); } catch (err) {}
+                showPage('contact');
+                // Small delay to allow contact page to render, then apply prefill
+                setTimeout(() => applyDonationPrefill(), 150);
+            });
+        });
+
+        // If Donate via Contact Form button is clicked, set donation_prefill to 'contact'
+        const donateContactBtn = document.getElementById('donate-contact');
+        if (donateContactBtn) {
+            donateContactBtn.addEventListener('click', function() {
+                try { localStorage.setItem('donation_prefill', 'contact'); } catch (e) {}
+            });
+        }
+
+        function applyDonationPrefill() {
+            try {
+                const pref = localStorage.getItem('donation_prefill');
+                if (!pref) return;
+                const donationInfo = document.getElementById('donation-info');
+                const phone = '+250 785 383 897';
+                if (donationInfo) {
+                    donationInfo.style.display = 'block';
+                    if (pref === 'mtn') {
+                        donationInfo.innerHTML = `<strong>Donate via MTN Mobile Money</strong><br>Please send your donation to <a href=\"tel:+250785383897\">${phone}</a> using MTN Mobile Money and then message us on <a href=\"https://wa.me/250785383897\" target=\"_blank\">WhatsApp</a> with payment details so we can confirm receipt.`;
+                    } else if (pref === 'airtel') {
+                        donationInfo.innerHTML = `<strong>Donate via Airtel Money</strong><br>Please send your donation to <a href=\"tel:+250785383897\">${phone}</a> using Airtel Money and then message us on <a href=\"https://wa.me/250785383897\" target=\"_blank\">WhatsApp</a> with payment details so we can confirm receipt.`;
+                    } else {
+                        donationInfo.innerHTML = `<strong>Donate</strong><br>Please use mobile money (MTN or Airtel) to send donations to <a href=\"tel:+250785383897\">${phone}</a>, or complete and submit this form and we will contact you to arrange donation collection.`;
+                    }
+                }
+
+                // Prefill contact form subject/message for convenience
+                const subjectEl = document.getElementById('subject');
+                const messageEl = document.getElementById('message');
+                if (subjectEl && messageEl) {
+                    if (pref === 'mtn') subjectEl.value = 'Donation via MTN Mobile Money';
+                    else if (pref === 'airtel') subjectEl.value = 'Donation via Airtel Money';
+                    else subjectEl.value = 'Donation Enquiry';
+
+                    messageEl.value = `I would like to donate via ${pref === 'mtn' ? 'MTN Mobile Money' : (pref === 'airtel' ? 'Airtel Money' : 'contact')}. Please contact me to arrange this donation.`;
+                }
+            } catch (err) {
+                // ignore
+            }
+        }
+
+        // If the contact page is already visible on load, apply any donation prefill
+        if (document.getElementById('contact') && document.getElementById('contact').classList.contains('active')) {
+            setTimeout(() => applyDonationPrefill(), 150);
+        }
+
+        // Anchor links (TOC) navigation + smooth scroll
+        document.querySelectorAll('a[data-anchor]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-anchor');
+                const page = this.getAttribute('data-page') || 'about';
+                // show the page first, then scroll
+                showPage(page);
+                setTimeout(() => {
+                    const el = document.getElementById(targetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+            });
+        });
+
+        // Theme Toggle
+        const THEME_KEY = 'rangolib_theme';
+        const themeBtn = document.getElementById('theme-toggle');
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+                if (themeBtn) themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.classList.remove('dark-mode');
+                if (themeBtn) themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+            try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        }
+
+        try {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved) {
+                setTheme(saved);
+            } else {
+                setTheme('dark');
+            }
+        } catch (e) {
+            setTheme('dark');
+        }
+
+        if (themeBtn) {
+            themeBtn.addEventListener('click', function() {
+                const isDark = document.documentElement.classList.contains('dark-mode');
+                setTheme(isDark ? 'light' : 'dark');
+            });
+        }
+
+        // Donate Form Submission (sends to WhatsApp)
+        const donateForm = document.getElementById('donate-form');
+        if (donateForm) {
+            donateForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const messageEl = document.getElementById('donate-message');
+
+                const name = document.getElementById('donate-name').value.trim();
+                const email = document.getElementById('donate-email').value.trim();
+                const phone = document.getElementById('donate-phone').value.trim();
+                const amount = document.getElementById('donate-amount').value.trim();
+                const method = document.getElementById('donate-method').value.trim();
+                const message = (document.getElementById('donate-message-text') || {}).value || '';
+
+                if (!name || !email || !phone || !amount || !method) {
+                    messageEl.textContent = 'Please fill in all required fields.';
+                    messageEl.className = 'message error';
+                    messageEl.style.display = 'block';
+                    return;
+                }
+
+                // Build WhatsApp message
+                const whatsappNumber = '250785383897';
+                let text = 'New Donation Request from Rango Library Website:\n';
+                text += `Name: ${name}\n`;
+                text += `Email: ${email}\n`;
+                text += `Phone: ${phone}\n`;
+                text += `Donation Amount: RWF ${amount}\n`;
+                text += `Preferred Method: ${method}\n`;
+                if (message) text += `Message: ${message}\n`;
+                text += `\nPlease confirm and provide payment instructions.`;
+
+                const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+                // Open WhatsApp in a new tab
+                window.open(waUrl, '_blank');
+
+                // Show confirmation message
+                messageEl.textContent = 'Opening WhatsApp with your donation details. We will contact you to complete the donation. Thank you for your support!';
+                messageEl.className = 'message success';
+                messageEl.style.display = 'block';
+
+                // Reset form after delay
+                setTimeout(() => {
+                    donateForm.reset();
+                    messageEl.style.display = 'none';
+                }, 3000);
+            });
+        }
+
+        // Initialize home page
+        showPage('home');
+
+        // Hero slider: use some cover images as rotating slides on home
+        const HERO_SLIDES = ['assets/photo1.png','assets/photo2.png','assets/photo3.png','assets/photo4.png','assets/photo5.png','assets/photo6.png'];
+        let heroIndex = 0;
+        let heroTimer = null;
+
+        function initHeroSlider() {
+            const container = document.getElementById('hero-slider');
+            const controls = document.getElementById('hero-controls');
+            if (!container) return;
+            container.innerHTML = '';
+            controls.innerHTML = '';
+
+            // build slides: prefer a site-selected cover if present
+            let slides = [];
+            try {
+                const siteCover = JSON.parse(localStorage.getItem('site_cover') || 'null');
+                if (siteCover && siteCover.cover) slides.push(siteCover.cover);
+            } catch(e) {}
+            // append default hero slides (avoid duplicates)
+            slides = slides.concat(HERO_SLIDES.filter(s => !slides.includes(s)));
+
+            slides.forEach((src, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'hero-slide' + (i === 0 ? ' active' : '');
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = '';
+                slide.appendChild(img);
+                container.appendChild(slide);
+
+                const dot = document.createElement('div');
+                dot.className = 'hero-dot' + (i===0? ' active' : '');
+                dot.addEventListener('click', ()=> { goToHero(i); });
+                controls.appendChild(dot);
+            });
+
+            function nextHero() { goToHero((heroIndex+1) % slides.length); }
+            function start() { stop(); heroTimer = setInterval(nextHero, 4000); }
+            function stop() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+
+            function goToHero(i) {
+                const slides = container.querySelectorAll('.hero-slide');
+                const dots = controls.querySelectorAll('.hero-dot');
+                slides.forEach((s, idx)=> s.classList.toggle('active', idx===i));
+                dots.forEach((d, idx)=> d.classList.toggle('active', idx===i));
+                heroIndex = i;
+            }
+
+            container.addEventListener('mouseenter', stop);
+            container.addEventListener('mouseleave', start);
+            start();
+        }
+
+        // init hero slider after DOM ready
+        try { initHeroSlider(); } catch(e) { /* ignore */ }
+
+        // ============ ADMIN SYSTEM ============
+        const ADMIN_USERNAME = 'RangoLibrarySystemAdmin';
+        let ADMIN_PASSWORD = '001002003004005';
+        const ADMIN_SESSION_KEY = 'rango_admin_session';
+
+        // Load custom credentials from localStorage if they exist
+        (function() {
+            try {
+                const stored = localStorage.getItem('admin_credentials');
+                if (stored) {
+                    const creds = JSON.parse(stored);
+                    ADMIN_PASSWORD = creds.password || ADMIN_PASSWORD;
+                }
+            } catch(e) {}
+        })();
+
+        // Check if admin is logged in
+        function isAdminLoggedIn() {
+            try {
+                const session = localStorage.getItem(ADMIN_SESSION_KEY);
+                return session === 'true';
+            } catch(e) { return false; }
+        }
+
+        // Admin login prompt (improved UX with retry and header button wiring)
+        function showAdminLogin() {
+            // Rate-limiting with exponential backoff.
+            const MAX_ATTEMPTS = 5;
+            const BASE_LOCK_MS = 60 * 1000; // 1 minute base lock
+            const MAX_LOCK_MS = 30 * 60 * 1000; // cap at 30 minutes
+
+            // If already logged in, go to admin
+            if (isAdminLoggedIn()) {
+                showPage('admin');
+                return;
+            }
+
+            const now = Date.now();
+            try {
+                const lock = parseInt(localStorage.getItem('admin_lockout_until') || '0', 10);
+                if (lock && now < lock) {
+                    const remain = Math.ceil((lock - now) / 1000);
+                    alert(`Too many failed attempts. Please wait ${remain} seconds before retrying.`);
+                    updateAttemptIndicators();
+                    return;
+                }
+            } catch (e) {}
+
+            const confirmed = confirm('⚠️ This is a restricted area for system administrators only.\n\nAre you a system admin?');
+            if (!confirmed) return;
+
+            // current failed attempts (reset on success or after lockout)
+            let failed = parseInt(localStorage.getItem('admin_failed_attempts') || '0', 10) || 0;
+
+            while (true) {
+                const username = prompt('Enter username:');
+                if (username === null) return; // user cancelled
+                const password = prompt('Enter password:');
+                if (password === null) return; // user cancelled
+
+                // Load any updated password from localStorage (in case it changed)
+                try {
+                    const stored = localStorage.getItem('admin_credentials');
+                    if (stored) {
+                        const creds = JSON.parse(stored);
+                        if (creds && creds.password) ADMIN_PASSWORD = creds.password;
+                    }
+                } catch(e) {}
+
+                if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                    // success
+                    try { localStorage.setItem(ADMIN_SESSION_KEY, 'true'); } catch(e) {}
+                    // clear attempt counters
+                    try { localStorage.removeItem('admin_failed_attempts'); localStorage.removeItem('admin_lockout_until'); localStorage.removeItem('admin_lockout_multiplier'); } catch(e) {}
+
+                    // update indicators
+                    updateAttemptIndicators();
+
+                    // update labels
+                    const footerAdmin = document.getElementById('admin-login-prompt');
+                    const headerAdmin = document.getElementById('header-admin-btn');
+                    if (footerAdmin) footerAdmin.textContent = 'Admin Dashboard';
+                    if (headerAdmin) headerAdmin.textContent = 'Admin Dashboard';
+
+                    showPage('admin');
+                    loadAdminData();
+                    const msg = document.getElementById('admin-message');
+                    if (msg) {
+                        msg.textContent = '✅ Welcome home of Rango Library!';
+                        msg.className = 'message success';
+                        msg.style.display = 'block';
+                        setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                    }
+                    return;
+                } else {
+                    // failed attempt
+                    failed = (failed || 0) + 1;
+                    try { localStorage.setItem('admin_failed_attempts', String(failed)); } catch(e) {}
+                    const remaining = Math.max(0, MAX_ATTEMPTS - failed);
+                    if (remaining <= 0) {
+                        // apply exponential backoff multiplier
+                        try {
+                            let mult = parseInt(localStorage.getItem('admin_lockout_multiplier') || '0', 10) || 0;
+                            mult = mult + 1;
+                            localStorage.setItem('admin_lockout_multiplier', String(mult));
+                            const lockMs = Math.min(MAX_LOCK_MS, BASE_LOCK_MS * Math.pow(2, Math.max(0, mult - 1)));
+                            const lockUntil = Date.now() + lockMs;
+                            localStorage.setItem('admin_lockout_until', String(lockUntil));
+                            // reset failed attempts counter after setting lock
+                            localStorage.removeItem('admin_failed_attempts');
+                            alert(`❌ Too many failed attempts. Login locked for ${Math.ceil(lockMs/1000)} seconds.`);
+                            updateAttemptIndicators();
+                        } catch(e) {
+                            alert('❌ Too many failed attempts. Please try again later.');
+                        }
+                        return;
+                    } else {
+                        const tryText = remaining === 1 ? 'attempt' : 'attempts';
+                        alert(`❌ Incorrect username or password. You have ${remaining} ${tryText} remaining. (Cancel to abort)`);
+                        updateAttemptIndicators();
+                        // continue loop until cancel or success
+                    }
+                }
+            }
+        }
+
+        // Wire footer admin link and header admin button to the improved login
+        const adminLoginPrompt = document.getElementById('admin-login-prompt');
+        if (adminLoginPrompt) adminLoginPrompt.addEventListener('click', showAdminLogin);
+        const headerAdminBtn = document.getElementById('header-admin-btn');
+        if (headerAdminBtn) headerAdminBtn.addEventListener('click', showAdminLogin);
+
+        // Admin logout
+        const adminLogout = document.getElementById('admin-logout');
+        if (adminLogout) {
+            adminLogout.addEventListener('click', function() {
+                try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch(e) {}
+                // update header/footer labels
+                const footerAdmin = document.getElementById('admin-login-prompt');
+                const headerAdmin = document.getElementById('header-admin-btn');
+                if (footerAdmin) footerAdmin.textContent = 'Admin Access';
+                if (headerAdmin) headerAdmin.textContent = 'Admin Access';
+                // redirect to home (index)
+                showPage('home');
+                const msg = document.getElementById('admin-message');
+                if (msg) msg.style.display = 'none';
+            });
+        }
+
+        // Update attempt indicators in header/footer and show global notice when locked
+        function updateAttemptIndicators() {
+            try {
+                const headerEl = document.getElementById('admin-attempts-indicator-header');
+                const footerEl = document.getElementById('admin-attempts-indicator-footer');
+                const global = document.getElementById('global-notice');
+
+                const failed = parseInt(localStorage.getItem('admin_failed_attempts') || '0', 10) || 0;
+                const max = 5;
+                let remaining = Math.max(0, max - failed);
+
+                const lockUntil = parseInt(localStorage.getItem('admin_lockout_until') || '0', 10) || 0;
+                const now = Date.now();
+                if (lockUntil && now < lockUntil) {
+                    const seconds = Math.ceil((lockUntil - now) / 1000);
+                    if (headerEl) headerEl.textContent = `Locked: ${seconds}s`;
+                    if (footerEl) footerEl.textContent = `Locked: ${seconds}s`;
+                    if (global) {
+                        global.style.display = 'inline-block';
+                        global.textContent = `Login locked for ${seconds}s`; 
+                    }
+                } else {
+                    if (headerEl) headerEl.textContent = `Attempts: ${remaining}`;
+                    if (footerEl) footerEl.textContent = `Attempts: ${remaining}`;
+                    if (global) { global.style.display = 'none'; global.textContent = ''; }
+                }
+            } catch(e) { /* ignore */ }
+        }
+
+        // Load and display admin data
+        function loadAdminData() {
+            loadAnnouncements();
+            loadRequests();
+        }
+
+        // Add new book form
+        const addBookForm = document.getElementById('admin-add-book');
+        if (addBookForm) {
+            addBookForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title = document.getElementById('book-title').value.trim();
+                const author = document.getElementById('book-author').value.trim();
+                const year = document.getElementById('book-year').value.trim();
+                const category = document.getElementById('book-category').value;
+                const summary = document.getElementById('book-summary').value.trim();
+                const available = document.getElementById('book-available').checked;
+
+                if (!title || !author || !year || !category || !summary) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+
+                // Generate a new book ID
+                const newId = 'adm' + Date.now();
+
+                // Generate cover for the new book using existing function
+                const cover = generateCoverDataUrl(title, author, category, BOOKS.length + 1);
+
+                // Add to BOOKS array
+                const newBook = {
+                    id: newId,
+                    title: title,
+                    author: author,
+                    year: year,
+                    category: category,
+                    cover: cover,
+                    summary: summary,
+                    available: available
+                };
+                BOOKS.push(newBook);
+
+                // Save to localStorage
+                try {
+                    localStorage.setItem('admin_books', JSON.stringify(BOOKS));
+                } catch(e) {}
+
+                // Show success message
+                const msg = document.getElementById('admin-message');
+                if (msg) {
+                    msg.textContent = '✅ Book added successfully! It is now visible in the Books page.';
+                    msg.className = 'message success';
+                    msg.style.display = 'block';
+                    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                }
+
+                // Reset form
+                addBookForm.reset();
+
+                // Refresh Books page if user navigates to it
+                console.log('Book added to library:', newBook);
+            });
+        }
+
+        // Add announcement form
+        const addAnnouncementForm = document.getElementById('admin-add-announcement');
+        if (addAnnouncementForm) {
+            addAnnouncementForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const title = document.getElementById('announcement-title').value.trim();
+                const content = document.getElementById('announcement-content').value.trim();
+
+                if (!title || !content) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                const announcement = {
+                    id: 'ann' + Date.now(),
+                    title: title,
+                    content: content,
+                    date: new Date().toLocaleString(),
+                    timestamp: Date.now()
+                };
+
+                let announcements = [];
+                try {
+                    const stored = localStorage.getItem('admin_announcements');
+                    announcements = stored ? JSON.parse(stored) : [];
+                } catch(e) {}
+
+                announcements.unshift(announcement);
+                try {
+                    localStorage.setItem('admin_announcements', JSON.stringify(announcements));
+                } catch(e) {}
+
+                const msg = document.getElementById('admin-message');
+                if (msg) {
+                    msg.textContent = '✅ Announcement posted successfully!';
+                    msg.className = 'message success';
+                    msg.style.display = 'block';
+                    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                }
+
+                addAnnouncementForm.reset();
+                loadAnnouncements();
+            });
+        }
+
+        // Load and display announcements
+        function loadAnnouncements() {
+            const list = document.getElementById('announcements-list');
+            if (!list) return;
+
+            let announcements = [];
+            try {
+                const stored = localStorage.getItem('admin_announcements');
+                announcements = stored ? JSON.parse(stored) : [];
+            } catch(e) {}
+
+            if (announcements.length === 0) {
+                list.innerHTML = '<p style="color:var(--muted);">No announcements yet.</p>';
+                return;
+            }
+
+            list.innerHTML = announcements.map(ann => `
+                <div style="padding:12px; margin-bottom:12px; background:var(--bg); border-radius:6px; border-left:4px solid var(--accent);">
+                    <h4 style="margin:0 0 8px 0; color:var(--primary);">${escapeHtml(ann.title)}</h4>
+                    <p style="margin:0 0 6px 0; color:var(--text);">${escapeHtml(ann.content)}</p>
+                    <p style="margin:0; color:var(--muted); font-size:0.85rem;">${ann.date}</p>
+                </div>
+            `).join('');
+        }
+
+        // Log request (called when contact form is submitted)
+        function logRequest(type, data) {
+            let requests = [];
+            try {
+                const stored = localStorage.getItem('admin_requests');
+                requests = stored ? JSON.parse(stored) : [];
+            } catch(e) {}
+
+            const request = {
+                id: 'req' + Date.now(),
+                type: type,
+                data: data,
+                date: new Date().toLocaleString(),
+                timestamp: Date.now()
+            };
+
+            requests.unshift(request);
+            try {
+                localStorage.setItem('admin_requests', JSON.stringify(requests));
+            } catch(e) {}
+        }
+
+        // Load and display requests
+        function loadRequests() {
+            const list = document.getElementById('requests-list');
+            if (!list) return;
+
+            let requests = [];
+            try {
+                const stored = localStorage.getItem('admin_requests');
+                requests = stored ? JSON.parse(stored) : [];
+            } catch(e) {}
+
+            if (requests.length === 0) {
+                list.innerHTML = '<p style="color:var(--muted);">No requests logged yet.</p>';
+                return;
+            }
+
+            list.innerHTML = requests.map(req => `
+                <div style="padding:12px; margin-bottom:12px; background:var(--bg); border-radius:6px; border-left:4px solid var(--secondary);">
+                    <h5 style="margin:0 0 6px 0; color:var(--primary);">${escapeHtml(req.type.toUpperCase())}</h5>
+                    <p style="margin:0 0 6px 0; color:var(--text); font-size:0.95rem;"><strong>Name:</strong> ${escapeHtml(req.data.name || 'N/A')}</p>
+                    <p style="margin:0 0 6px 0; color:var(--text); font-size:0.95rem;"><strong>Email:</strong> ${escapeHtml(req.data.email || 'N/A')}</p>
+                    <p style="margin:0 0 6px 0; color:var(--text); font-size:0.95rem;"><strong>Phone:</strong> ${escapeHtml(req.data.phone || 'N/A')}</p>
+                    <p style="margin:0 0 6px 0; color:var(--text);"><strong>Message:</strong> ${escapeHtml(req.data.message || req.data.subject || 'N/A')}</p>
+                    <p style="margin:0; color:var(--muted); font-size:0.85rem;">${req.date}</p>
+                </div>
+            `).join('');
+        }
+
+        // Wire contact form to log requests
+        const contactFormElement = document.getElementById('contact-form');
+        if (contactFormElement) {
+            const originalSubmitHandler = contactFormElement.onsubmit;
+            contactFormElement.addEventListener('submit', function(e) {
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = (document.getElementById('phone') || {}).value || '';
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                logRequest('contact_submission', {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    subject: subject,
+                    message: message
+                });
+            });
+        }
+
+        // Wire donate form to log requests
+        const donateFormElement = document.getElementById('donate-form');
+        if (donateFormElement) {
+            donateFormElement.addEventListener('submit', function(e) {
+                const name = document.getElementById('donate-name').value.trim();
+                const email = document.getElementById('donate-email').value.trim();
+                const phone = document.getElementById('donate-phone').value.trim();
+                const amount = document.getElementById('donate-amount').value.trim();
+                const method = document.getElementById('donate-method').value.trim();
+
+                logRequest('donation_request', {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    amount: amount,
+                    method: method,
+                    message: 'User initiated a donation'
+                });
+            });
+        }
+
+        // Check if admin is logged in on page load and update admin buttons accordingly
+        document.addEventListener('DOMContentLoaded', function() {
+            const footerAdmin = document.getElementById('admin-login-prompt');
+            const headerAdmin = document.getElementById('header-admin-btn');
+            if (isAdminLoggedIn()) {
+                if (footerAdmin) footerAdmin.textContent = 'Admin Dashboard';
+                if (headerAdmin) headerAdmin.textContent = 'Admin Dashboard';
+            } else {
+                if (footerAdmin) footerAdmin.textContent = 'Admin Access';
+                if (headerAdmin) headerAdmin.textContent = 'Admin Access';
+            }
+            // update attempt indicators immediately and refresh periodically
+            try { updateAttemptIndicators(); } catch(e) {}
+            try { setInterval(updateAttemptIndicators, 1000); } catch(e) {}
+        }, { once: true });
+
+        // ============ ADMIN ADVANCED FEATURES ============
+
+        // A) MANAGE BOOKS - Load and display editable book list
+        function loadManageBooks() {
+            const list = document.getElementById('manage-books-list');
+            if (!list) return;
+
+            if (BOOKS.length === 0) {
+                list.innerHTML = '<p style="color:var(--muted);">No books in library.</p>';
+                return;
+            }
+
+            // determine current site cover (if any)
+            let siteCoverObj = null;
+            try { siteCoverObj = JSON.parse(localStorage.getItem('site_cover') || 'null'); } catch(e) { siteCoverObj = null; }
+            const siteCoverId = siteCoverObj && siteCoverObj.id;
+
+            list.innerHTML = BOOKS.map(b => `
+                <div style="padding:12px; margin-bottom:12px; background:var(--bg); border-radius:6px; border-left:4px solid var(--secondary); display:flex; justify-content:space-between; align-items:center;">
+                    <div style="flex:1;">
+                        <h5 style="margin:0 0 4px 0; color:var(--primary);">${escapeHtml(b.title)}</h5>
+                        <p style="margin:0; font-size:0.9rem; color:var(--muted);">${escapeHtml(b.author)} (${b.year}) · ${escapeHtml(b.category)}</p>
+                        <p style="margin:4px 0 0 0; font-size:0.85rem; color:${b.available ? '#27ae60' : '#888'};">${b.available ? '✓ Available' : '✗ Checked out'}</p>
+                    </div>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button class="edit-book-btn btn" data-book-id="${b.id}" style="background:var(--secondary); padding:6px 12px; font-size:0.9rem;">Edit</button>
+                        <button class="delete-book-btn btn" data-book-id="${b.id}" style="background:#c0392b; padding:6px 12px; font-size:0.9rem;">Delete</button>
+                        ${b.id === siteCoverId ? '<span style="font-size:0.85rem; padding:6px 10px; border-radius:6px; background:rgba(46,204,113,0.12); color:var(--accent);">Current Cover</span>' : `<button class="set-cover-btn btn" data-book-id="${b.id}" style="background:var(--accent); padding:6px 12px; font-size:0.9rem;">Set as Cover</button>`}
+                    </div>
+                </div>
+            `).join('');
+
+            // Wire edit/delete buttons
+            document.querySelectorAll('.edit-book-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-book-id');
+                    editBook(id);
+                });
+            });
+
+            document.querySelectorAll('.delete-book-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-book-id');
+                    deleteBook(id);
+                });
+            });
+
+            // Wire set-as-cover buttons
+            document.querySelectorAll('.set-cover-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-book-id');
+                    setSiteCover(id);
+                });
+            });
+        }
+
+        // Edit book modal
+        function editBook(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) {
+                alert('Book not found.');
+                return;
+            }
+
+            const newTitle = prompt('Book Title:', book.title);
+            if (newTitle === null) return;
+
+            const newAuthor = prompt('Author:', book.author);
+            if (newAuthor === null) return;
+
+            const newYear = prompt('Year:', book.year);
+            if (newYear === null) return;
+
+            const newSummary = prompt('Summary (keep it brief):', book.summary.substring(0, 100));
+            if (newSummary === null) return;
+
+            const newAvailable = confirm('Is this book available for reservation?');
+
+            // Update book
+            book.title = newTitle;
+            book.author = newAuthor;
+            book.year = newYear;
+            book.summary = newSummary;
+            book.available = newAvailable;
+
+            try {
+                localStorage.setItem('admin_books', JSON.stringify(BOOKS));
+            } catch(e) {}
+
+            // Show global notice at top
+            const global = document.getElementById('global-notice');
+            if (global) {
+                global.textContent = '✅ Book updated successfully!';
+                global.style.display = 'inline-block';
+                global.className = '';
+                setTimeout(() => { global.style.display = 'none'; }, 3000);
+            }
+            showPage('admin');
+            loadManageBooks();
+        }
+
+        // Delete book
+        function deleteBook(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) return;
+
+            const confirmed = confirm(`Delete "${book.title}"? This action cannot be undone.`);
+            if (!confirmed) return;
+
+            const idx = BOOKS.indexOf(book);
+            if (idx > -1) {
+                BOOKS.splice(idx, 1);
+            }
+
+            try {
+                localStorage.setItem('admin_books', JSON.stringify(BOOKS));
+            } catch(e) {}
+
+            // Show global notice at top
+            const global = document.getElementById('global-notice');
+            if (global) {
+                global.textContent = '✅ Book deleted successfully!';
+                global.style.display = 'inline-block';
+                global.className = '';
+                setTimeout(() => { global.style.display = 'none'; }, 3000);
+            }
+            showPage('admin');
+            loadManageBooks();
+        }
+
+        // Set a book's cover as the site/hero cover
+        function setSiteCover(bookId) {
+            const book = BOOKS.find(b => b.id === bookId);
+            if (!book) {
+                alert('Book not found.');
+                return;
+            }
+
+            const coverObj = {
+                id: book.id,
+                title: book.title,
+                author: book.author,
+                cover: book.cover,
+                timestamp: Date.now()
+            };
+
+            try {
+                localStorage.setItem('site_cover', JSON.stringify(coverObj));
+            } catch(e) {}
+
+            const msg = document.getElementById('admin-message');
+            if (msg) {
+                msg.textContent = '✅ Site cover set successfully! Refreshing hero...';
+                msg.className = 'message success';
+                msg.style.display = 'block';
+                setTimeout(() => { msg.style.display = 'none'; }, 3000);
+            }
+
+            // refresh manage books UI and hero
+            try { loadManageBooks(); } catch(e) {}
+            try { initHeroSlider(); } catch(e) {}
+        }
+
+        // D) BULK IMPORT BOOKS from CSV
+        const bulkImportForm = document.getElementById('bulk-import-form');
+        if (bulkImportForm) {
+            bulkImportForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const fileInput = document.getElementById('csv-file');
+                const file = fileInput.files[0];
+
+                if (!file) {
+                    alert('Please select a CSV file.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const csv = ev.target.result;
+                        const lines = csv.split('\n').map(l => l.trim()).filter(l => l);
+
+                        if (lines.length < 2) {
+                            alert('CSV file must have headers and at least one data row.');
+                            return;
+                        }
+
+                        // Parse headers
+                        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+                        const titleIdx = headers.indexOf('title');
+                        const authorIdx = headers.indexOf('author');
+                        const yearIdx = headers.indexOf('year');
+                        const categoryIdx = headers.indexOf('category');
+                        const summaryIdx = headers.indexOf('summary');
+                        const availableIdx = headers.indexOf('available');
+
+                        if (titleIdx === -1 || authorIdx === -1) {
+                            alert('CSV must have "title" and "author" columns.');
+                            return;
+                        }
+
+                        let addedCount = 0;
+                        for (let i = 1; i < lines.length; i++) {
+                            const parts = lines[i].split(',').map(p => p.trim());
+                            const title = parts[titleIdx] || '';
+                            const author = parts[authorIdx] || '';
+                            const year = parts[yearIdx] || new Date().getFullYear();
+                            const category = parts[categoryIdx] || 'Reference';
+                            const summary = parts[summaryIdx] || 'Imported book.';
+                            const available = (parts[availableIdx] || 'true').toLowerCase() === 'true';
+
+                            if (!title || !author) continue;
+
+                            const newBook = {
+                                id: 'imp' + Date.now() + i,
+                                title: title,
+                                author: author,
+                                year: year,
+                                category: category,
+                                cover: generateCoverDataUrl(title, author, category, BOOKS.length + 1),
+                                summary: summary,
+                                available: available
+                            };
+
+                            BOOKS.push(newBook);
+                            addedCount++;
+                        }
+
+                        if (addedCount > 0) {
+                            try {
+                                localStorage.setItem('admin_books', JSON.stringify(BOOKS));
+                            } catch(e) {}
+
+                            const msg = document.getElementById('admin-message');
+                            if (msg) {
+                                msg.textContent = `✅ Successfully imported ${addedCount} book(s)!`;
+                                msg.className = 'message success';
+                                msg.style.display = 'block';
+                                setTimeout(() => { msg.style.display = 'none'; }, 4000);
+                            }
+
+                            bulkImportForm.reset();
+                            loadManageBooks();
+                        } else {
+                            alert('No valid books found in CSV.');
+                        }
+                    } catch(err) {
+                        alert('Error parsing CSV: ' + err.message);
+                    }
+                };
+
+                reader.readAsText(file);
+            });
+        }
+
+        // B) WHATSAPP ANNOUNCEMENTS
+        function populateAnnouncementSelect() {
+            const select = document.getElementById('whatsapp-announcement');
+            if (!select) return;
+
+            let announcements = [];
+            try {
+                const stored = localStorage.getItem('admin_announcements');
+                announcements = stored ? JSON.parse(stored) : [];
+            } catch(e) {}
+
+            if (announcements.length === 0) {
+                select.innerHTML = '<option value="">-- No announcements --</option>';
+                return;
+            }
+
+            select.innerHTML = announcements.map(ann => `
+                <option value="${ann.id}">${escapeHtml(ann.title.substring(0, 50))}</option>
+            `).join('');
+        }
+
+        const DEFAULT_WHATSAPP_NUMBER = '250785383897';
+        const whatsappForm = document.getElementById('whatsapp-announce-form');
+        if (whatsappForm) {
+            // Add alternate number input if not present
+            let altInput = document.getElementById('whatsapp-alt-phone');
+            if (!altInput) {
+                const formRow = whatsappForm.querySelector('.form-row') || whatsappForm;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'whatsapp-alt-phone';
+                input.placeholder = 'Alternate WhatsApp number (optional)';
+                input.style = 'margin-top:8px; width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;';
+                formRow.appendChild(input);
+            }
+
+            whatsappForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const phone = document.getElementById('whatsapp-phone').value.trim() || DEFAULT_WHATSAPP_NUMBER;
+                const altPhone = document.getElementById('whatsapp-alt-phone').value.trim();
+                const annId = document.getElementById('whatsapp-announcement').value;
+
+                if (!phone || !annId) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                // Get announcement
+                let announcements = [];
+                try {
+                    const stored = localStorage.getItem('admin_announcements');
+                    announcements = stored ? JSON.parse(stored) : [];
+                } catch(e) {}
+
+                const ann = announcements.find(a => a.id === annId);
+                if (!ann) {
+                    alert('Announcement not found.');
+                    return;
+                }
+
+                // Build WhatsApp message
+                const message = `📢 NEW ANNOUNCEMENT from Rango Library:\n\n*${ann.title}*\n\n${ann.content}\n\nVisit: https://rangolibrary.org for more.`;
+                // Send to default or entered number
+                const waUrl = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank');
+
+                // If alternate number provided, send to that as well
+                if (altPhone) {
+                    const waAltUrl = `https://wa.me/${altPhone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
+                    setTimeout(() => { window.open(waAltUrl, '_blank'); }, 500);
+                }
+
+                const msg = document.getElementById('admin-message');
+                if (msg) {
+                    msg.textContent = '✅ WhatsApp opened! Send the announcement to your contact list or distribution group.';
+                    msg.className = 'message success';
+                    msg.style.display = 'block';
+                    setTimeout(() => { msg.style.display = 'none'; }, 4000);
+                }
+            });
+        }
+
+        // C) EXPORT REQUESTS TO CSV
+        const exportBtn = document.getElementById('export-requests-btn');
+        if (exportBtn) {
+            exportBtn.addEventListener('click', function() {
+                let requests = [];
+                try {
+                    const stored = localStorage.getItem('admin_requests');
+                    requests = stored ? JSON.parse(stored) : [];
+                } catch(e) {}
+
+                if (requests.length === 0) {
+                    alert('No requests to export.');
+                    return;
+                }
+
+                // Build CSV
+                const headers = ['Date', 'Type', 'Name', 'Email', 'Phone', 'Subject/Message'];
+                const rows = requests.map(req => [
+                    req.date,
+                    req.type.toUpperCase(),
+                    req.data.name || '',
+                    req.data.email || '',
+                    req.data.phone || '',
+                    (req.data.subject || req.data.message || '').replace(/"/g, '""')
+                ]);
+
+                let csv = headers.join(',') + '\n';
+                rows.forEach(row => {
+                    csv += row.map(cell => `"${cell}"`).join(',') + '\n';
+                });
+
+                // Download
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `rango-library-requests-${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+
+                const msg = document.getElementById('admin-message');
+                if (msg) {
+                    msg.textContent = '✅ Requests exported as CSV!';
+                    msg.className = 'message success';
+                    msg.style.display = 'block';
+                    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                }
+            });
+        }
+
+        // E) CHANGE ADMIN PASSWORD
+        const changePasswordForm = document.getElementById('change-password-form');
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                if (currentPassword !== ADMIN_PASSWORD) {
+                    alert('❌ Current password is incorrect.');
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    alert('❌ New password must be at least 8 characters.');
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    alert('❌ Passwords do not match.');
+                    return;
+                }
+
+                // Update password in localStorage
+                try {
+                    const credentials = {
+                        username: ADMIN_USERNAME,
+                        password: newPassword
+                    };
+                    localStorage.setItem('admin_credentials', JSON.stringify(credentials));
+                } catch(e) {}
+
+                // Update global variable (for current session)
+                window.ADMIN_PASSWORD = newPassword;
+
+                const msg = document.getElementById('admin-message');
+                if (msg) {
+                    msg.textContent = '✅ Password changed successfully! Please log in again with the new password.';
+                    msg.className = 'message success';
+                    msg.style.display = 'block';
+                    setTimeout(() => {
+                        try { localStorage.removeItem(ADMIN_SESSION_KEY); } catch(e) {}
+                        showPage('home');
+                    }, 3000);
+                }
+
+                changePasswordForm.reset();
+            });
+        }
+
+        // Load manage books and populate announcement select when admin dashboard opens
+        const originalShowPage = window.showPage || function(){};
+        window.showPage = function(pageId) {
+            originalShowPage(pageId);
+            if (pageId === 'admin') {
+                loadManageBooks();
+                populateAnnouncementSelect();
+            }
+        };
+
+        // Lazy-loading for cover images using IntersectionObserver
+        let lazyObserver = null;
+        function observeLazyCovers() {
+            if (typeof IntersectionObserver === 'undefined') {
+                // fallback: load all
+                document.querySelectorAll('img.lazy-cover').forEach(img => {
+                    if (img.dataset && img.dataset.src) img.src = img.dataset.src;
+                });
+                return;
+            }
+            if (!lazyObserver) {
+                lazyObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset && img.dataset.src) {
+                                img.src = img.dataset.src;
+                                img.removeAttribute('data-src');
+                                img.classList.remove('lazy-cover');
+                            }
+                            lazyObserver.unobserve(img);
+                        }
+                    });
+                }, { rootMargin: '200px 0px', threshold: 0.01 });
+            }
+            document.querySelectorAll('img.lazy-cover').forEach(img => {
+                if (img.dataset && img.dataset.src) {
+                    lazyObserver.observe(img);
+                }
+            });
+        }
+
+        // Read-more toggles for long summaries
+        function setupReadMoreToggles() {
+            document.querySelectorAll('#books-grid .book-card').forEach(card => {
+                const btn = card.querySelector('.read-more');
+                const p = card.querySelector('.book-summary');
+                if (!btn || !p) return;
+                // ensure correct truncated text present
+                const full = p.getAttribute('data-full') || p.textContent;
+                const trunc = p.getAttribute('data-trunc') || p.textContent;
+                p.textContent = trunc;
+                btn.addEventListener('click', function(){
+                    const expanded = btn.getAttribute('aria-expanded') === 'true';
+                    if (!expanded) {
+                        p.classList.remove('collapsed'); p.classList.add('expanded');
+                        p.textContent = full;
+                        btn.textContent = 'Show less';
+                        btn.setAttribute('aria-expanded','true');
+                    } else {
+                        p.classList.remove('expanded'); p.classList.add('collapsed');
+                        p.textContent = trunc;
+                        btn.textContent = 'Read more';
+                        btn.setAttribute('aria-expanded','false');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
